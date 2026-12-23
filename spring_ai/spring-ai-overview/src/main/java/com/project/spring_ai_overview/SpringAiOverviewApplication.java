@@ -7,6 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SpringAiOverviewApplication {
 
 	public static void main(String[] args) {
+
+
 		SpringApplication.run(SpringAiOverviewApplication.class, args);
 	}
 
