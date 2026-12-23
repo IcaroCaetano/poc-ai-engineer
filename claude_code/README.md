@@ -92,5 +92,9 @@ O comando "query" do Claude permite iniciar o REPL (Read-Eval-Print Loop) intera
 instrução inicial definida.
 
 - ## claude -p
-
+O comando `claude -p` (abreviação de `--print`) ativa o "Modo de Impressão" (Print Mode), que executa o 
+Claude Code como um utilitário de uso único e não interativo, em vez de uma sessão de chat contínua. 
+Ao utilizar essa flag, você fornece um prompt diretamente na linha de comando; o Claude, então, executa 
+seu ciclo de atuação autônoma — pesquisando, editando arquivos ou executando comandos conforme necessário 
+— e encerra a execução imediatamente assim que a tarefa é concluíd
 
