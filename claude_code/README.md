@@ -57,3 +57,16 @@ Os comandos de barra são o volante do Claude Code. Eles permitem que você exec
 gerencie sua sessão e configure o ambiente sem a necessidade de escrever uma solicitação em 
 linguagem natural. Ao digitar uma barra / no início do prompt, você obtém acesso a um conjunto de 
 ferramentas utilitárias que ajudam a controlar custos, gerenciar o contexto e ampliar a funcionalidade.
+
+- ## !
+O Modo Bash (ativado ao inserir um ponto de exclamação `!` antes do seu comando) é um recurso poderoso 
+que permite executar comandos de shell diretamente na sua máquina, sem envolver o raciocínio do Claude 
+Code nem consumir tokens.
+
+- ## Multiline input ()
+A entrada de múltiplas linhas permite formatar instruções complexas ao longo de várias linhas, 
+sem enviar o comando (prompt) à IA imediatamente. A maneira mais rápida de criar uma entrada de 
+múltiplas linhas é digitar `\` seguido da tecla Enter. Isso funciona por padrão em todos os terminais 
+e indica ao sistema que a linha seguinte deve ser tratada como uma continuação da atual.
+
+- ## File Path Mentions (@)
