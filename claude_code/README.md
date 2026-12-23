@@ -31,3 +31,24 @@ A combinação **Ctrl+X Ctrl+E** realiza a mesma função e é o atalho nativo d
 ao redigir uma resposta personalizada para uma pergunta feita pelo Claude. Uma configuração em /config 
 permite incluir a resposta anterior do Claude como contexto comentado dentro do editor.
 
+- ## Esc  
+É um atalho de navegação usado para sair de menus, cancelar entradas ativas ou limpar a linha de comando.
+
+- ## Esc Esc
+Esc duas vezes no Claude Code ativa o recurso "Rewind" (retroceder), que funciona como um sistema de navegação 
+temporal tanto para o histórico da sua conversa quanto para o estado do seu código. Ao ser acionado, ele abre 
+um menu interativo que permite retornar a qualquer prompt anterior na sessão, atuando, na prática, como um 
+botão de "desfazer" para o desenvolvimento assistido por IA.
+
+- ## Shift+Tab
+Permite alternar entre diferentes modos de permissão, controlando o nível de autonomia que o 
+assistente de IA possui sobre o seu computador. Esses modos funcionam como um seletor de segurança: o 
+  - "Modo Padrão" (Default Mode) exige que o assistente solicite sua aprovação antes de editar arquivos ou 
+executar comandos no terminal; já o 
+  - "Modo de Aceitação Automática" (Auto-Accept Mode) permite que ele modifique 
+arquivos automaticamente, embora ainda solicite confirmação para comandos via terminal. Além disso, há o 
+  - "Modo de Planejamento" (Plan Mode), um estado de apenas leitura que limita o assistente à busca e 
+análise do seu código-fonte, impedindo-o de alterar arquivos ou executar código. 
+Ao alternar entre esses modos conforme necessário, você pode transitar de um fluxo de trabalho altamente 
+controlado.
+
