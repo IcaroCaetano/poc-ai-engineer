@@ -52,3 +52,8 @@ análise do seu código-fonte, impedindo-o de alterar arquivos ou executar códi
 Ao alternar entre esses modos conforme necessário, você pode transitar de um fluxo de trabalho altamente 
 controlado.
 
+- ## Slash Commands (/)
+Os comandos de barra são o volante do Claude Code. Eles permitem que você execute metaações, 
+gerencie sua sessão e configure o ambiente sem a necessidade de escrever uma solicitação em 
+linguagem natural. Ao digitar uma barra / no início do prompt, você obtém acesso a um conjunto de 
+ferramentas utilitárias que ajudam a controlar custos, gerenciar o contexto e ampliar a funcionalidade.
