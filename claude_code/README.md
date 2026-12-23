@@ -15,3 +15,9 @@ Claude code is an AI-powered coding tool developed by Anthropic
 reutilizar rapidamente comandos digitados anteriormente durante a sua sessão.
 
 - ## Ctrl+O
+Alterna o visualizador de transcrição, uma visão detalhada de tudo o que aconteceu na sessão.
+Exemplo: Mostra o uso e a execução da ferramenta, com carimbo de data e hora e o modelo utilizado 
+em cada mensagem do assistente. Ele também expande linhas que são recolhidas por padrão, 
+como chamadas MCP que aparecem como uma única linha "Chamada folga 3 vezes".
+
+- ## Ctrl+B
