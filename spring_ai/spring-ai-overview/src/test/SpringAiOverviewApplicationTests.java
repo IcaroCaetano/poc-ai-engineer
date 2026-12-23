@@ -1,4 +1,4 @@
-package com.project.spring_ai_overview;
+package test;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
