@@ -9,6 +9,7 @@ public class PromptEngineeringService {
     private final ChatClient chatClient;
 
     public PromptEngineeringService(ChatClient.Builder builder) {
+
         this.chatClient = builder.build();
     }
 
