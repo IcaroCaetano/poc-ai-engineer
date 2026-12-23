@@ -86,3 +86,11 @@ de IA, permitindo que você comece a fornecer instruções em linguagem natural.
 O comando `claude -r` (abreviação de `--resume`) permite retomar uma conversa anterior específica por meio 
 do seu ID de sessão exclusivo. Ao contrário da flag `-c`, que abre automaticamente a sessão mais recente, 
 o `-r` oferece a precisão necessária para retornar a qualquer sessão do seu histórico.
+
+- ## claude "query"
+O comando "query" do Claude permite iniciar o REPL (Read-Eval-Print Loop) interativo do Claude Code já com uma 
+instrução inicial definida.
+
+- ## claude -p
+
+
