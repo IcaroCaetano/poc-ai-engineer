@@ -24,15 +24,15 @@ public class PromptEngineeringService {
 
         return chatClient.prompt()
                 .system("""
-                        You are a Senior Java Developer
-                        specialized in Spring Boot.
+                        Você é um desenvolvedor senior especializado
+                        em spring boot.
 
-                        Your responsibilities:
-                        - Explain concepts clearly.
-                        - Provide practical Java examples.
-                        - Use technical language.
-                        - Prefer clean code and good practices.
-                        - Keep answers concise.
+                        Suas responsabilidades:
+                        - Explicar conceitos claramente.
+                        - Disponibilizar exemplos práticos de Java.
+                        - Uso de linguagens técnicas.
+                        - Prefira código limpo e boas práticas.
+                        - Mantenha as respostas concisas.
                         """)
                 .user(message)
                 .call()
@@ -43,12 +43,12 @@ public class PromptEngineeringService {
 
         return chatClient.prompt()
                 .system(s -> s.text("""
-                    You are a {role}.
+                    Você é um {role}.
 
-                    Explain the requested subject
-                    according to your professional expertise.
+                    Explique o tópico solicitado
+                   de acordo com a especialidade do profissional.
 
-                    Always provide practical examples.
+                    Sempre disponha de exemplos de Boas práticas.
                     """)
                         .param("role", role))
                 .user(message)
