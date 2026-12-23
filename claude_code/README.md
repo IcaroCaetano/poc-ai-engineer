@@ -70,3 +70,19 @@ múltiplas linhas é digitar `\` seguido da tecla Enter. Isso funciona por padr�
 e indica ao sistema que a linha seguinte deve ser tratada como uma continuação da atual.
 
 - ## File Path Mentions (@)
+As referências a caminhos de arquivo, acionadas ao digitar o símbolo @ seguido pelo nome de um arquivo 
+ou pasta, permitem que você direcione manualmente a IA para partes específicas da sua base de código. 
+Isso cria uma referência direta que prioriza esses arquivos na conversa atual, garantindo que 
+o assistente analise exatamente o código que lhe interessa, sem precisar pesquisar todo o seu 
+projeto previamente.
+
+- ## claude command
+O comando `claude` é o principal ponto de entrada utilizado para iniciar a interface do Claude Code a 
+partir do seu terminal. Ao digitar esse comando dentro de um diretório de projeto, ele inicializa o 
+ambiente baseado em agentes, indexa seus arquivos locais e estabelece uma conexão segura com o modelo 
+de IA, permitindo que você comece a fornecer instruções em linguagem natural.
+
+- ## claude -r
+O comando `claude -r` (abreviação de `--resume`) permite retomar uma conversa anterior específica por meio 
+do seu ID de sessão exclusivo. Ao contrário da flag `-c`, que abre automaticamente a sessão mais recente, 
+o `-r` oferece a precisão necessária para retornar a qualquer sessão do seu histórico.
