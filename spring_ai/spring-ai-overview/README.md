@@ -27,3 +27,7 @@ Java é uma linguagem de programação orientada a objetos que foi desenvolvida 
 
 Espero que isso lhe forneça uma ideia clara de como a linguagem de programação Java funciona. Se você tiver mais perguntas, é sempre bom perguntar!
 ````
+
+## Prompt Engineering
+Prompt Engineering é a prática de elaborar instruções para orientar um modelo de linguagem a produzir respostas 
+mais úteis, consistentes e adequadas a determinado contexto.
