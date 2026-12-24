@@ -58,6 +58,8 @@ curl --request POST \
 
 ### 2.2 - System Prompt: definir o comportamento do modelo
 Orientando o modelo a expor uma resposta mais elaborada com exemplos.
+Nesse caso para um desenvolvedor senior. Onde informo as responsabilidades
+dando contexto técnico a resposta.
 
 
 ````curl
