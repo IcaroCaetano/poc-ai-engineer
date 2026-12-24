@@ -57,4 +57,22 @@ curl --request POST \
 ````
 
 ### 2.2 - System Prompt: definir o comportamento do modelo
+Orientando o modelo a expor uma resposta mais elaborada com exemplos.
+
+
+````curl
+curl --request POST \
+  --url http://localhost:8080/api/prompts/system \
+  --header 'content-type: application/json' \
+  --data '{
+  "message": "Explain Dependency Injection in Spring with a Java example."
+}'
+````
+
+````json
+{
+  "strategy": "SYSTEM",
+  "response": "Dependency Injection (DI) is a design pattern that allows us to manage dependencies between objects through a framework or a tool rather than through the objects themselves. In Spring, DI is a core concept that helps to decouple objects and makes the application more testable and maintainable.\n\nHere's an example in Java using Spring to demonstrate Dependency Injection:\n\n### 1. Define a component class (bean):\n\nLet's say we have a `Car` class that depends on a `Tire`:\n\n```java\npublic class Car {\n    private Tire tire;\n\n    public Car(Tire tire) {\n        this.tire = tire;\n    }\n\n    public void drive() {\n        System.out.println(\"Car is driving using \" + tire);\n    }\n}\n```\n\n### 2. Create the Tire class (service):\n\n```java\npublic class Tire {\n    public void inflate() {\n        System.out.println(\"Tire is inflated\");\n    }\n}\n```\n\n### 3. Configure the Bean:\n\nSpring uses XML configuration to define how objects are created and their dependencies are injected.\n\n```xml\n<beans xmlns=\"http://www.springframework.org/schema/beans\"\n       xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd\">\n\n    <!-- Bean definition for Tire -->\n    <bean id=\"tire\" class=\"com.example.Tire\"/>\n\n    <!-- Bean definition for Car, specifying the tire dependency -->\n    <bean id=\"car\" class=\"com.example.Car\">\n        <constructor-arg ref=\"tire\"/>\n    </bean>\n\n    <!-- To access Car, inject it where needed -->\n    <bean id=\"carInstance\" class=\"com.example.Car\">\n        <constructor-arg ref=\"tire\"/>\n    </bean>\n\n</beans>\n```\n\n### 4. Accessing the Bean:\n\nYou can access these beans anywhere in your application:\n\n```java\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.context.ApplicationContext;\nimport org.springframework.context.support.ClassPathXmlApplicationContext;\n\npublic class Main {\n    public static void main(String[] args) {\n        ApplicationContext context = new ClassPathXmlApplicationContext(\"beans.xml\");\n        Tire tire = context.getBean(\"tire\", Tire.class);\n        Tire tireInstance = context.getBean(\"tire\", Tire.class);\n        System.out.println(tire == tireInstance);  // This will print true\n\n        Car car = context.getBean(\"car\", Car.class);\n        Car carInstance = context.getBean(\"car\", Car.class);\n        System.out.println(car == carInstance);  // This will print true\n\n        tire.inflate();\n        car.drive();  // This will print: \"Car is driving using Tire is inflated\"\n    }\n}\n```\n\n### Explanation:\n- **`<bean id=\"tire\" class=\"com.example.Tire\"/>`**: Defines a bean named `tire`.\n- **`<bean id=\"car\" class=\"com.example.Car\">`**: Defines a bean named `car`. The `constructor-arg` tag is used to inject the dependency `tire`.\n- **`<constructor-arg ref=\"tire\"/>`**: Refers to the `tire` bean we defined.\n- **`<bean id=\"carInstance\" class=\"com.example.Car\">`**: Another `Car` bean that is also injected with the `tire`.\n- **`ApplicationContext context = new ClassPathXmlApplicationContext(\"beans.xml\");`**: Loads the XML configuration file.\n- **`Car car = context.getBean(\"car\", Car.class);`**: Retrieves the `Car` bean by its ID and class type.\n\nThis is a basic example of how Spring DI works. You can also use dependency injection through setters, fields, or constructor. The `@Autowired` annotation in Spring Java configuration is another way to inject dependencies.\n\nThis approach makes the application cleaner, more testable, and easier to maintain."
+}
+````
 
