@@ -48,7 +48,7 @@ curl --request POST \
   "message": "Explain what is Dependency Injection in Spring."
 }'
 ```
-
+Response:
 ````json
 {
   "strategy": "SIMPLE",
@@ -71,6 +71,7 @@ curl --request POST \
 }'
 ````
 
+Response:
 ````json
 {
   "strategy": "SYSTEM",
@@ -78,7 +79,7 @@ curl --request POST \
 }
 ````
 
-### 3.3 Dynamic Prompt: Personalização de instruções
+### 2.3 Dynamic Prompt: Personalização de instruções
 Nesse terceiro damos um contexto mais técnico a resposta. Pois foi indicado que o papel
 trata-se de um Arquiteto de Software.
 
@@ -91,6 +92,7 @@ curl --request POST \
 }'
 ````
 
+Response:
 ````json
 {
   "strategy": "DYNAMIC",
@@ -104,3 +106,6 @@ curl --request POST \
 |Estilo de resposta|	Livre|	Técnico|	Conforme o papel|
 |Exemplos práticos|	Não exigidos|	Exigidos|	Exigidos|
 |Personalização|	Baixa|	Fixa|	Variável|
+
+
+## Structured Output
