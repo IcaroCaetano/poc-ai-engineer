@@ -77,6 +77,8 @@ curl --request POST \
 ````
 
 ### 3.3 Dynamic Prompt: Personalização de instruções
+Nesse terceiro damos um contexto mais técnico a resposta. Pois foi indicado que o papel
+trata-se de um Arquiteto de Software.
 
 ````curl
 curl --request POST \
