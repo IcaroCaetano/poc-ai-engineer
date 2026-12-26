@@ -109,3 +109,10 @@ Response:
 
 
 ## Structured Output
+O Spring AI permite converter a resposta do modelo diretamente para uma classe Java.
+
+Usando o entity:
+````java
+.entity(TechnicalExplanation.class);
+````
+Permite receber um objeto Java em vez de uma String.
