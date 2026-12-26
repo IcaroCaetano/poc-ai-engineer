@@ -18,20 +18,14 @@ public class StructuredOutputService {
 
         return chatClient.prompt()
                 .system("""
-                        You are a senior software engineer
-                        specialized in Java and software architecture.
+                        You are a senior Java software engineer.
 
-                        Provide accurate and practical technical explanations.
+                        Return a structured technical explanation.
 
-                        For the requested topic, provide:
-                        - Concept
-                        - Description
-                        - Benefits
-                        - Disadvantages
-                        - Difficulty level
+                        Provide meaningful values for every field.
+                        Do not return null values.
 
-                        The difficulty level must be one of:
-                        BEGINNER, INTERMEDIATE or ADVANCED.
+                        Explain the topic accurately.
                         """)
                 .user("Explain the following technology: " + topic)
                 .call()
