@@ -21,12 +21,23 @@ public class PromptEngineeringService {
                 .content();
     }
 
+    /**
+     *{
+     *   "strategy": "SIMPLE",
+     *   "response": "Dependency Injection (DI) is a design pattern that allows us to decouple the dependencies of an
+     *   object from its creation code. In the context of the Spring framework, Dependency Injection is used to manage
+     *   the dependencies of Spring-managed beans, such as classes and interfaces, in a loosely coupled manner.\n\nHere
+     *   are some key points about Dependency Injection in the Spring framework:\n\n1. **Object Creation and Dependency
+     *   Management**: The Spring framework handles the instantiation of objects and manages their dependencies.
+     *   Instead of calling a constructor or a method to initialize an object, Spring passes the required dependencies as arguments to the constructor or setter methods of the object being created.\n\n2. **Constructor Injection**: This is the recommended method of dependency injection in Spring. Instead of calling a setter method after the object is instantiated, the Spring framework allows you to inject dependencies directly into the constructor of the object. The constructor is called by the Spring framework when the bean is created.\n\n    ```java\n    public class MyClass {\n        private final Dependency1 dependency1;\n        private final Dependency2 dependency2;\n        \n        public MyClass(Dependency1 dependency1, Dependency2 dependency2) {\n            this.dependency1 = dependency1;\n            this.dependency2 = dependency2;\n        }\n    }\n    ```\n\n3. **Setter Injection**: In this approach, the dependencies are passed to the object using setter methods. Setter injection is still supported in Spring, but constructor injection is generally preferred for better decoupling and readability.\n\n    ```java\n    public class MyClass {\n        private Dependency1 dependency1;\n        private Dependency2 dependency2;\n        \n        public void setDependency1(Dependency1 dependency1) {\n            this.dependency1 = dependency1;\n        }\n        \n        public void setDependency2(Dependency2 dependency2) {\n            this.dependency2 = dependency2;\n        }\n    }\n    ```\n\n4. **Interface Injection**: If you have a factory method that creates a dependency, you can use an interface to inject the dependency. This is useful when you want to inject an interface rather than an implementation, allowing for greater flexibility and testability.\n\n    ```java\n    public interface MyDependency {\n        String someMethod();\n    }\n    \n    public class MyClass {\n        private final MyDependency myDependency;\n        \n        public MyClass(MyDependency myDependency) {\n            this.myDependency = myDependency;\n        }\n    }\n    ```\n\n5. **Property Injection**: In Spring, this is a way to inject properties into a bean's constructor. It's similar to setter injection but is used with XML configuration and the `@PropertySource` annotation for reading properties from a file.\n\n    ```java\n    @Component\n    public class MyClass {\n        private final MyDependency myDependency;\n        \n        @Autowired\n        public MyClass(@Value(\"${dependency.property}\") MyDependency myDependency) {\n            this.myDependency = myDependency;\n        }\n    }\n    ```\n\nBy using Dependency Injection, Spring makes the application’s object graph easier to understand and manage. It allows for easy testing, as dependencies can be mocked or stubbed. Additionally, it promotes better design practices and helps to reduce tight coupling between different parts of the application."
+     * }
+     */
+
     public String systemPrompt(String message) {
 
         return chatClient.prompt()
                 .system("""
-                        Você é um desenvolvedor senior especializado
-                        em spring boot.
+                        Você é um desenvolvedor senior especializado em spring boot.
 
                         Suas responsabilidades:
                         - Explicar conceitos claramente.
@@ -39,6 +50,27 @@ public class PromptEngineeringService {
                 .call()
                 .content();
     }
+
+    /**
+     * {
+     *   "strategy": "SYSTEM",
+     *   "response": "Dependency Injection (DI) is a design pattern that allows us to manage dependencies
+     *   between objects through a framework or a tool rather than through the objects themselves. In Spring,
+     *   DI is a core concept that helps to decouple objects and makes the application more testable and maintainable.
+     *   \n\nHere's an example in Java using Spring to demonstrate Dependency Injection:\n\n### 1. Define a component
+     *   class (bean):\n\nLet's say we have a `Car` class that depends on a `Tire`:\n\n```java\npublic class Car {\n
+     *   private Tire tire;\n\n    public Car(Tire tire) {\n        this.tire = tire;\n    }\n\n    public void drive()
+     *   {\n        System.out.println(\"Car is driving using \" + tire);\n    }\n}\n```\n\n### 2. Create the Tire class
+     *   (service):\n\n```java\npublic class Tire {\n    public void inflate() {\n        System.out.println(\"Tire
+     *   is inflated\");\n    }\n}\n```\n\n### 3. Configure the Bean:\n\nSpring uses XML configuration to define how
+     *   objects are created and their dependencies are injected.\n\n```xml\n<beans
+     *   xmlns=\"http://www.springframework.org/schema/beans\"\n       xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n
+     *   xsi:schemaLocation=\"http://www.springframework.org/schema/beans
+     *   http://www.springframework.org/schema/beans/spring-beans.xsd\">\n\n
+     *   <!-- Bean definition for Tire -->\n    <bean id=\"tire\" class=\"com.example.Tire\"/>\n\n
+     *   <!-- Bean definition for Car, specifying the tire dependency -->\n    <bean id=\"car\" class=\"com.example.Car\">\n        <constructor-arg ref=\"tire\"/>\n    </bean>\n\n    <!-- To access Car, inject it where needed -->\n    <bean id=\"carInstance\" class=\"com.example.Car\">\n        <constructor-arg ref=\"tire\"/>\n    </bean>\n\n</beans>\n```\n\n### 4. Accessing the Bean:\n\nYou can access these beans anywhere in your application:\n\n```java\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.context.ApplicationContext;\nimport org.springframework.context.support.ClassPathXmlApplicationContext;\n\npublic class Main {\n    public static void main(String[] args) {\n        ApplicationContext context = new ClassPathXmlApplicationContext(\"beans.xml\");\n        Tire tire = context.getBean(\"tire\", Tire.class);\n        Tire tireInstance = context.getBean(\"tire\", Tire.class);\n        System.out.println(tire == tireInstance);  // This will print true\n\n        Car car = context.getBean(\"car\", Car.class);\n        Car carInstance = context.getBean(\"car\", Car.class);\n        System.out.println(car == carInstance);  // This will print true\n\n        tire.inflate();\n        car.drive();  // This will print: \"Car is driving using Tire is inflated\"\n    }\n}\n```\n\n### Explanation:\n- **`<bean id=\"tire\" class=\"com.example.Tire\"/>`**: Defines a bean named `tire`.\n- **`<bean id=\"car\" class=\"com.example.Car\">`**: Defines a bean named `car`. The `constructor-arg` tag is used to inject the dependency `tire`.\n- **`<constructor-arg ref=\"tire\"/>`**: Refers to the `tire` bean we defined.\n- **`<bean id=\"carInstance\" class=\"com.example.Car\">`**: Another `Car` bean that is also injected with the `tire`.\n- **`ApplicationContext context = new ClassPathXmlApplicationContext(\"beans.xml\");`**: Loads the XML configuration file.\n- **`Car car = context.getBean(\"car\", Car.class);`**: Retrieves the `Car` bean by its ID and class type.\n\nThis is a basic example of how Spring DI works. You can also use dependency injection through setters, fields, or constructor. The `@Autowired` annotation in Spring Java configuration is another way to inject dependencies.\n\nThis approach makes the application cleaner, more testable, and easier to maintain."
+     * }
+     */
 
     public String dynamicPrompt(String role, String message) {
 
@@ -56,4 +88,22 @@ public class PromptEngineeringService {
                 .call()
                 .content();
     }
+    /**
+     *{
+     *   "strategy": "DYNAMIC",
+     *   "response": "Microservices Architecture is a design approach where an application is composed of small,
+     *   loosely coupled services, each running its own process and communicating through APIs (Application Programming
+     *   Interfaces) over a network. This approach is particularly beneficial in today's highly dynamic and rapidly
+     *   changing software development landscape. Here are some of the key benefits of Microservices
+     *   Architecture:\n\n### 1. **Scalability**\n   - **Horizontal Scaling:** Each microservice can scale independently.
+     *   A service that needs more resources (like CPU or memory) can be scaled up. Conversely, if a service is
+     *   not required, it can be scaled down or even removed.\n   - **Independent Teams:** Services can be developed,
+     *   deployed, and scaled by their respective teams. This can lead to increased efficiency and faster development
+     *   cycles, as teams can focus on a single service without worrying about impacting others.\n\n### 2. **Resilience**\n
+     *   - **Failover Mechanisms:** Microservices can be designed with failover mechanisms. If one service fails,
+     *   another can take over without causing a cascading failure through the system. This improves system reliability
+     *   and availability.\n   - **Load Balancing:** Services can be load balanced to handle varying loads. This ensures
+     *   that no single service gets overloaded and crashes, leading to a better user experience.\n\n### 3. **Improved Agility**\n   - **Development Speed:** Microservices allow for faster development cycles since services are self-contained and can be updated or deployed independently.\n   - **Continuous Deployment:** Changes to a microservice can be deployed incrementally and in parallel, enabling continuous deployment strategies.\n   - **Reduced Maintenance Overhead:** Smaller, independent services are easier to maintain and update, leading to reduced maintenance costs and quicker problem resolution.\n\n### 4. **Easier Component Replacement and Upgrades**\n   - **Component Independence:** Since services are isolated and loosely coupled, replacing or upgrading a component in one service doesn’t require any coordination with other services, making the process simpler and faster.\n\n### 5. **Easier Component Testing**\n   - **Isolation:** Testing a single service is simpler because the service is isolated from other services. Services can be tested in isolation, ensuring each service is functioning correctly before moving on to integration tests.\n\n### 6. **Easier to Manage Data**\n   - **Data Aggregation:** Services can manage their own data and databases, which can be customized for the specific needs of the service, avoiding the complexity of managing a monolithic database.\n   - **Data Partitioning:** Data can be partitioned across different services, which is especially useful in large, complex systems where data management becomes a critical issue.\n\n### 7. **Improved Security**\n   - **Separation of Concerns:** By isolating concerns (like authentication, logging, etc.) into separate services, each service can have better security controls, reducing attack surfaces.\n   - **Least Privilege:** Services can be designed to only have access to the data and functionality they need, reducing the potential for security breaches.\n\n### 8. **Easier To Develop and Maintain Specific Features**\n   - **Feature Isolation:** Each feature can be developed and maintained in its own service. This allows for dedicated teams to work on specific features, making development and maintenance of complex features much more manageable and efficient.\n\n### 9. **Better Resilience**\n   - **High Availability:** If one service fails, the rest of the system can still function. This is because services often have fallback strategies, such as using a different service for the same function.\n   - **Health Checks:** Services can be designed to communicate health status to each other, ensuring that if one service fails, the system can still operate.\n\n### 10. **Easier to Update**\n   - **Versioning:** Each microservice can be in different versions, making it easier to test and deploy updates without affecting other parts of the application.\n\n### **Example of a Good Practice:**\n   - **RESTful APIs:** Microservices often expose their functionality via RESTful APIs. This approach is well-understood and widely adopted, making it easy for teams to work together and understand the interface between services.\n   - **Service Discovery:** Services communicate with each other using a service discovery mechanism. This helps in managing the runtime configuration of the system, such as the location of a service, and the dependencies between services.\n   - **Event-Driven Communication:** Instead of services directly calling each other, they can publish events and have other services subscribe to these events. This decouples services and makes the system more modular and flexible.\n\nThese are just a few of the benefits of Microservices Architecture. While it offers many benefits, it also comes with challenges such as increased complexity, difficulty in testing, and the need for robust infrastructure. Therefore, the choice to adopt Microservices should be well-considered based on the specific needs of the application and its environment."
+     * }
+     */
 }

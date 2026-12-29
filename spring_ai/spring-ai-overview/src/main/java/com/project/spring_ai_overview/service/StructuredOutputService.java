@@ -31,4 +31,22 @@ public class StructuredOutputService {
                 .call()
                 .entity(TechnicalExplanation.class);
     }
+
+    /**
+     * Saida:
+     * {
+     *   "concept": "Lightweight threads in Java 9+",
+     *   "description": "Java Virtual Threads (JVT) are a feature introduced in Java 9 that allows the JVM to create multiple lightweight threads in a single native OS thread, providing higher concurrency and better performance. JVTs are particularly useful in multi-threaded applications where traditional threads can consume significant resources.",
+     *   "benefits": [
+     *     "Improved performance",
+     *     "Better debugging",
+     *     "Enhanced scalability"
+     *   ],
+     *   "disadvantages": [
+     *     "Understanding of JVM internals is required",
+     *     "May not be compatible with all existing libraries"
+     *   ],
+     *   "difficultyLevel": "INTERMEDIATE"
+     * }
+     */
 }
