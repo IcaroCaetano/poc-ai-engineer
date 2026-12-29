@@ -67,6 +67,18 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- Spring AI Session Core -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-session</artifactId>
+		</dependency>
+
+		<!-- Spring AI Session Advisor -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-session-advisor</artifactId>
+		</dependency>
+
 	</dependencies>
 
 	<build>

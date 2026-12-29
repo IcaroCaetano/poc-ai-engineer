@@ -140,5 +140,15 @@ Saida:
   "difficultyLevel": "INTERMEDIATE"
 }
 ````
+## Session Memory
 
 A resposta de IA foi transformada em objetos Java tipados.
+
+#### A Session API trabalha com:
+- Session: identifica uma conversa.
+- Session Events: registra os acontecimentos da conversa.
+- Session Memory: recupera o contexto relevante para enviar ao LLM.
+- Session Repository: armazena os eventos.
+- Compaction: controla o tamanho do contexto mantendo os turnos completos.
+
+Uma vantagem é que a sessão pode ser compartilhada entre diferentes instâncias da aplicação
