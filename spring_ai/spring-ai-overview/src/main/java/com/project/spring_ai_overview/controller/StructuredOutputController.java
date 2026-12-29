@@ -22,4 +22,12 @@ public class StructuredOutputController {
 
         return service.explain(topic);
     }
+
+
+    @GetMapping("/explain/spec")
+    public TechnicalExplanation explainWithSpec(
+            @RequestParam String topic) {
+
+        return service.explain(topic);
+    }
 }

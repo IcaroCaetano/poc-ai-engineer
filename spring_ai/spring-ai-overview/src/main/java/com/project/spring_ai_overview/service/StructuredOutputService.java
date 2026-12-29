@@ -49,4 +49,22 @@ public class StructuredOutputService {
      *   "difficultyLevel": "INTERMEDIATE"
      * }
      */
+
+    public TechnicalExplanation explainWithSpec(String topic) {
+
+        return chatClient.prompt()
+                .system("""
+                        You are a senior Java software engineer.
+
+                        Return a structured technical explanation.
+
+                        Provide meaningful values for every field.
+                        Do not return null values.
+
+                        Explain the topic accurately.
+                        """)
+                .user("Explain the following technology: " + topic)
+                .call()
+                .entity(TechnicalExplanation.class, ChatClient.EntityParamSpec::useProviderStructuredOutput);
+    }
 }
