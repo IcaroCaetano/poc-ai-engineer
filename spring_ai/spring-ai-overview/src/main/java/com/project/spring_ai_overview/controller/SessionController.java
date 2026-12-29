@@ -2,25 +2,25 @@ package com.project.spring_ai_overview.controller;
 
 import com.project.spring_ai_overview.dto.ChatRequest;
 import com.project.spring_ai_overview.dto.ChatResponse;
-import com.project.spring_ai_overview.service.SessionService;
+import com.project.spring_ai_overview.service.SessionChatService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/session")
 public class SessionController {
 
-    private final SessionService sessionService;
+    private final SessionChatService sessionChatService;
 
-    public SessionController(SessionService sessionService) {
+    public SessionController(SessionChatService sessionChatService) {
 
 
-        this.sessionService = sessionService;
+        this.sessionChatService = sessionChatService;
     }
 
     @PostMapping("/chat")
     public ChatResponse chat(@RequestBody ChatRequest request) {
 
-        return sessionService.chat(
+        return sessionChatService.chat(
                 request.sessionId(),
                 request.message()
         );
@@ -29,6 +29,6 @@ public class SessionController {
     @DeleteMapping("/{sessionId}")
     public void deleteSession(@PathVariable String sessionId) {
 
-        sessionService.deleteSession(sessionId);
+        sessionChatService.deleteSession(sessionId);
     }
 }
