@@ -66,5 +66,22 @@ public class StructuredOutputService {
                 .user("Explain the following technology: " + topic)
                 .call()
                 .entity(TechnicalExplanation.class, ChatClient.EntityParamSpec::useProviderStructuredOutput);
+
+        /**
+         * {
+         *   "concept": "Java Virtual Threads",
+         *   "description": "Java Virtual Threads (JVT) are a feature introduced in Java 11 that allow for concurrent tasks to run using a different thread stack, providing improved efficiency and reduced stack pressure.",
+         *   "benefits": [
+         *     "Improved concurrency",
+         *     "Reduced stack pressure",
+         *     "Higher scalability"
+         *   ],
+         *   "disadvantages": [
+         *     "Complexity increase",
+         *     "Potential performance overhead"
+         *   ],
+         *   "difficultyLevel": "INTERMEDIATE"
+         * }
+         */
     }
 }
