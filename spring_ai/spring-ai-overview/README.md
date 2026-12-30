@@ -108,7 +108,7 @@ Response:
 |Personalização|	Baixa|	Fixa|	Variável|
 
 
-## Structured Output
+## 3. Structured Output
 O Spring AI permite converter a resposta do modelo diretamente para uma classe Java.
 
 Usando o entity:
@@ -140,7 +140,7 @@ Saida:
   "difficultyLevel": "INTERMEDIATE"
 }
 ````
-## Session Memory
+## 4. Session Memory
 
 A resposta de IA foi transformada em objetos Java tipados.
 
@@ -174,3 +174,7 @@ Recebe a mensagem junto ao contexto disponível.
 Resposta + atualização da sessão
 ````
 
+## 5. Session Compaction
+Compaction é o processo de reduzir o contexto ativo de uma sessão, preservando as informações importantes da conversa.
+Em vez de enviar todas as mensagens antigas ao modelo, o Spring AI pode compactar parte do histórico e manter um 
+contexto mais enxuto.
