@@ -6,6 +6,9 @@ import org.springframework.ai.session.DefaultSessionService;
 import org.springframework.ai.session.InMemorySessionRepository;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
+import org.springframework.ai.session.compaction.ChatModelSummarizer;
+import org.springframework.ai.session.compaction.TurnCountTrigger;
+import org.springframework.ai.session.compaction.WindowCompactionStrategy;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -30,6 +33,17 @@ public class SessionConfig {
         return ChatClient.builder(chatModel)
                 .defaultAdvisors(
                         SessionAdvisors.builder(sessionService)
+                                .compaction(
+                                        new TurnCountTrigger(6),
+                                        WindowCompactionStrategy.builder()
+                                                .lastTurns(3)
+                                                .summarizer(
+                                                        ChatModelSummarizer
+                                                                .builder(chatModel)
+                                                                .build()
+                                                )
+                                                .build()
+                                )
                                 .build()
                 )
                 .build();

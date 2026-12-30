@@ -187,3 +187,9 @@ O Spring AI separa a configuração em duas responsabilidades:
 |----------|--------------------|
 |CompactionTrigger|	Decide quando compactar.|
 |CompactionStrategy|	Decide o que manter e o que retirar da visão ativa|
+
+Na versão 2.1.0 temos, entre outros:
+- TurnCountTrigger: dispara com base na quantidade de turnos.
+- TokenCountTrigger: dispara com base na quantidade estimada de tokens.
+- WindowCompactionStrategy: mantém uma janela recente da conversa.
+- ChatModelSummarizer: utiliza um LLM para resumir o conteúdo antigo.
