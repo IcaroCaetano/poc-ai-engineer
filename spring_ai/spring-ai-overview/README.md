@@ -152,3 +152,25 @@ A resposta de IA foi transformada em objetos Java tipados.
 - Compaction: controla o tamanho do contexto mantendo os turnos completos.
 
 Uma vantagem é que a sessão pode ser compartilhada entre diferentes instâncias da aplicação
+
+### Fluxo Session Memory
+````plantuml
+HTTP Request
+sessionId: user-001
+    ||
+    \/
+ChatClient
+.advisors(SessionAdvisors.session(sessionId))
+    ||
+    \/
+Session Advisor
+Recupera o contexto e registra os novos eventos.
+    ||
+    \/
+Ollama — Qwen 2.5
+Recebe a mensagem junto ao contexto disponível.
+    ||
+    \/
+Resposta + atualização da sessão
+````
+

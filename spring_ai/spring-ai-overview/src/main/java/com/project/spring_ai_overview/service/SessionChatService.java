@@ -27,6 +27,7 @@ public class SessionChatService {
                         Answer clearly and provide practical examples.
                         """)
                 .user(message)
+                // Informa ao Spring AI qual sessão de conversa deve ser utilizada naquela chamada ao LLM.
                 .advisors(SessionAdvisors.session(sessionId))
                 .call()
                 .content();
@@ -59,6 +60,7 @@ public class SessionChatService {
     }
 
     public void deleteSession(String sessionId) {
+
         sessionService.delete(sessionId);
     }
 }
