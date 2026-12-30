@@ -211,4 +211,7 @@ WindowCompactionStrategy.builder()
 Determina que queremos preservar os últimos 3 turnos da conversa.
 
 #### 3. ChatModelSummarizer
-````
+```
+ChatModelSummarizer.builder(chatModel).build()
+```
+Estamos a utilizar um modelo de IA para produzir um resumo das informações que deixarão de fazer parte da visão ativa.
