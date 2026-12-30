@@ -193,3 +193,22 @@ Na versão 2.1.0 temos, entre outros:
 - TokenCountTrigger: dispara com base na quantidade estimada de tokens.
 - WindowCompactionStrategy: mantém uma janela recente da conversa.
 - ChatModelSummarizer: utiliza um LLM para resumir o conteúdo antigo.
+
+### Config
+
+#### 1. TurnCountTrigger
+````text
+new TurnCountTrigger(6)
+````
+Define o limite de turnos da visão ativa.
+Quando houver mais de 6 turnos, o mecanismo poderá iniciar a compactação.
+
+#### 2. WindowCompactionStrategy
+````text
+WindowCompactionStrategy.builder()
+    .lastTurns(3)
+````
+Determina que queremos preservar os últimos 3 turnos da conversa.
+
+#### 3. ChatModelSummarizer
+````
