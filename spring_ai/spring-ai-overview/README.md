@@ -178,3 +178,12 @@ Resposta + atualização da sessão
 Compaction é o processo de reduzir o contexto ativo de uma sessão, preservando as informações importantes da conversa.
 Em vez de enviar todas as mensagens antigas ao modelo, o Spring AI pode compactar parte do histórico e manter um 
 contexto mais enxuto.
+
+
+### Os dois componentes principais
+O Spring AI separa a configuração em duas responsabilidades:
+
+|Componente|	Responsabilidade|
+|----------|--------------------|
+|CompactionTrigger|	Decide quando compactar.|
+|CompactionStrategy|	Decide o que manter e o que retirar da visão ativa|
