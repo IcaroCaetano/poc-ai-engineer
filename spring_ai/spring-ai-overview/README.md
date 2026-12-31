@@ -4,6 +4,10 @@
 ````bash
 ollama run qwen2.5:3b
 ````
+Se não executar, tente:
+````bash
+ollama serve
+````
 
 ## 1- Chat Client
 Conectando ao modelo através do chat client. Url http://localhost:11434
