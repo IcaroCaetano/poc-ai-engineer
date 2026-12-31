@@ -256,3 +256,11 @@ Já a frase 3 possui um significado completamente diferente.
 3. O Vector Database procura os vetores mais semelhantes.
 4. Os trechos encontrados são enviados ao LLM.
 5. O LLM formula a resposta com base no contexto recuperado.
+
+#### Para o nosso ambiente iremos utilizar o EmbbegingGemma
+O Qwen 2.5:3b continuará responsável por gerar respostas. O EmbeddingGemma terá apenas a função de transformar textos em vetores.
+
+Preparando o Ollama para Embbeding
+````bash
+ollama pull embeddinggemma
+````
