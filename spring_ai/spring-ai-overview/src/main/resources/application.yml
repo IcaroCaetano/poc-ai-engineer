@@ -3,7 +3,12 @@ spring:
     name: ollama-poc
 
   ai:
+    model:
+      embedding: ollama
     ollama:
       base-url: http://localhost:11434
-      chat:
+    chat:
+      options:
         model: qwen2.5:3b
+    embedding:
+      model: embeddinggemma
