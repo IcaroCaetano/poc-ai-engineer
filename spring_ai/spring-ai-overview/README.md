@@ -230,3 +230,29 @@ Imagine construir um chatbot que conhece:
 - Os manuais de seus sistemas.
 - Os padrões de arquitetura utilizados pela equipe.
 - Os documentos técnicos de um projeto Java.
+
+### 6.1 Embeddings
+Um modelo de Embeddings transforma cada texto em uma sequência de números, chamada vetor (vector).
+A ideia é que textos semanticamente semelhantes produzam vetores próximos em um espaço matemático.
+
+Imagine que você tenha estas três frases:
+1. "I am a Java developer."
+2. "I work with Java programming."
+3. "I like cooking Italian food."
+
+As frases 1 e 2 possuem significados muito próximos, mesmo utilizando palavras diferentes.
+
+Já a frase 3 possui um significado completamente diferente.
+
+#### Fluxo de preparação dos documentos:
+1. A aplicação recebe documentos.
+2. Divide os documentos em trechos menores.
+3. O modelo de Embeddings transforma cada trecho em vetor.
+4. Os vetores são armazenados em um Vector Database.
+
+####   Fluxo de consulta:
+1. O usuário faz uma pergunta.
+2. A pergunta também é transformada em embedding.
+3. O Vector Database procura os vetores mais semelhantes.
+4. Os trechos encontrados são enviados ao LLM.
+5. O LLM formula a resposta com base no contexto recuperado.
