@@ -219,3 +219,14 @@ Determina que queremos preservar os últimos 3 turnos da conversa.
 ChatModelSummarizer.builder(chatModel).build()
 ```
 Estamos a utilizar um modelo de IA para produzir um resumo das informações que deixarão de fazer parte da visão ativa.
+
+
+## 6. RAG (Retrieval-Augmented Generation)
+RAG permite que um LLM responda utilizando informações de documentos externos, 
+como PDFs, arquivos de texto, documentação técnica e bases de conhecimento.
+
+Imagine construir um chatbot que conhece:
+- A documentação interna de uma empresa.
+- Os manuais de seus sistemas.
+- Os padrões de arquitetura utilizados pela equipe.
+- Os documentos técnicos de um projeto Java.
