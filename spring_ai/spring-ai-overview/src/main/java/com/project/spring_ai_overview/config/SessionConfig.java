@@ -34,10 +34,13 @@ public class SessionConfig {
                 .defaultAdvisors(
                         SessionAdvisors.builder(sessionService)
                                 .compaction(
+                                        //	Define quando compactar.
                                         new TurnCountTrigger(6),
+                                        // Define quanto do histórico recente manter.
                                         WindowCompactionStrategy.builder()
                                                 .lastTurns(3)
                                                 .summarizer(
+                                                        //	Resume o conteúdo antigo.
                                                         ChatModelSummarizer
                                                                 .builder(chatModel)
                                                                 .build()
