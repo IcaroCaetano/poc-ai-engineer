@@ -264,5 +264,3 @@ Preparando o Ollama para Embbeding
 ````bash
 ollama pull embeddinggemma
 ````
-
-##
